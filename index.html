@@ -2,62 +2,230 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Igor Dutra — Produtos Digitais & IA</title>
-<meta name="description" content="Igor Dutra, empreendedor e criador de produtos digitais em Natal/RN. SaaS, sites, web apps, sistemas internos e automações com IA.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Igor Dutra | Sites, sistemas e automações com IA</title>
+<meta name="description" content="Igor Dutra cria sites, sistemas internos e automações com IA em Natal/RN. Fundador da Dunnacode. Veja projetos no ar e entre em contato.">
+<link rel="canonical" href="https://igordutradev.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Igor Dutra | Sites, sistemas e automações com IA">
+<meta property="og:description" content="Projetos no ar, feitos em Natal/RN.">
+<meta property="og:url" content="https://igordutradev.github.io/">
+<meta property="og:image" content="https://igordutradev.github.io/img/capa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap">
 <style>
-  :root{--bg:#0b0e14;--card:#121722;--text:#e6e9f0;--muted:#9aa3b2;--accent:#6ea8fe;--border:#1e2635}
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-  .wrap{max-width:880px;margin:0 auto;padding:64px 24px}
-  h1{font-size:2.6rem;line-height:1.15;margin-bottom:12px}
-  h1 span{color:var(--accent)}
-  .sub{color:var(--muted);font-size:1.15rem;max-width:640px;margin-bottom:36px}
-  h2{font-size:1.3rem;margin:48px 0 16px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px}
-  .card h3{font-size:1.05rem;margin-bottom:6px}
-  .card p{color:var(--muted);font-size:.95rem}
-  .card a{color:var(--accent);text-decoration:none}
-  .tags{display:flex;flex-wrap:wrap;gap:8px}
-  .tag{border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted)}
-  .links a{color:var(--accent);text-decoration:none;margin-right:20px}
-  footer{margin-top:64px;color:var(--muted);font-size:.9rem}
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fff,#0b1d28);
+  --ink:light-dark(#0b2b3a,#eaf4f6);
+  --soft:light-dark(#45616d,#a9c1ca);
+  --line:light-dark(#d5e2e6,#24414f);
+  --accent:#cf3d24;
+  --sky1:light-dark(#8fd3e6,#081822);
+  --sky2:light-dark(#e6f5f3,#1d5068);
+  --sun:light-dark(#fff3c4,#f4ead0);
+  --far:light-dark(#a5cfcb,#1f4a58);
+  --sea1:light-dark(#2f9fb8,#12485c);
+  --sea2:light-dark(#0c6a86,#0a2c3b);
+  --glint:light-dark(#bfeaf0,#3b7f95);
+  --bush:light-dark(#2c7a58,#123f38);
+  --bush2:light-dark(#1d5d45,#0c2f2b);
+  --sand:light-dark(#f7dca4,#a88a5c);
+  --sand2:light-dark(#e5bd78,#806642);
+  --beach:light-dark(#fbe9c3,#8f7650);
+  --foam:light-dark(#fff,#b9d3da);
+  --field:light-dark(#fbe3b2,#143240);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+.in{max-width:1240px;margin:auto}
+.band{padding:clamp(56px,7vw,104px) max(5vw,20px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--bg);padding:10px 14px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid transparent;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.full{background:var(--accent);color:#fff}
+.line{border-color:currentColor}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+.hero{position:relative;overflow:hidden;min-height:clamp(700px,51vw,1100px);background:linear-gradient(var(--sky1),var(--sky2) 68%);padding:0 max(5vw,20px)}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+nav a{text-decoration:none;font-weight:600;padding:10px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav b{font:700 21px Gabarito,sans-serif}
+nav div{display:flex;gap:clamp(14px,3vw,32px)}
+.say{padding-top:clamp(28px,4.2vw,60px);max-width:590px}
+.say h1{font-size:clamp(38px,5vw,60px);letter-spacing:-.015em}
+.say p{font-size:19px;margin:20px 0 28px;max-width:46ch}
+
+.top{padding-bottom:clamp(32px,4vw,56px)}
+.top p{color:var(--soft);margin-top:12px}
+.job{background:var(--b);color:#fff}
+.job .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:center}
+.job.flip .in{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.job.flip .txt{order:2}
+.job h3{font-size:clamp(32px,4.2vw,50px)}
+.job p{margin:16px 0 18px;color:#ffffffe0}
+.job ul{margin:0 0 28px;padding:0;list-style:none}
+.job li{padding:10px 0;border-top:1px solid #ffffff38}
+.job .btn{background:var(--c);color:var(--t)}
+.shot{position:relative;padding:0 0 34px}
+.shot img{border-radius:12px;box-shadow:0 0 0 1px #ffffff30,0 18px 0 -6px #00000040}
+.shot .cel{position:absolute;width:21%;right:-1.5%;bottom:0;border-radius:16px;border:5px solid #0c0c0e;box-shadow:0 0 0 1px #ffffff50}
+
+.list{margin:36px 0 0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:6px 32px;padding:22px 0;border-top:1px solid var(--line)}
+.list h3{font-size:24px}
+.list p{color:var(--soft)}
+.do{background:var(--field)}
+.do .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin:40px 0 52px}
+.do h3{font-size:23px;margin-bottom:10px}
+.do dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 28px;margin:20px 0 0}
+.do dt{font-weight:600}.do dd{margin:0}
+.end{background:var(--sea2);color:#fff;color:light-dark(#fff,#eaf4f6);position:relative;overflow:hidden;padding-bottom:0}
+.end p{font-size:19px;margin:14px 0 28px}
+.end .btn.full{background:#fff;color:#0b2b3a}
+.end svg{display:block;width:calc(100% + 10vw + 40px);margin:clamp(40px,6vw,80px) calc(-5vw - 20px) 0;height:clamp(70px,10vw,140px)}
+footer{background:var(--beach);color:light-dark(#0b2b3a,#fff);padding:18px max(5vw,20px);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+
+@media(max-width:900px){
+  .hero{min-height:0;padding-bottom:min(78vw,480px)}
+  .hero>svg{top:auto;bottom:0;height:min(84vw,520px)}
+  .say{max-width:620px}
+  .job .in,.job.flip .in{grid-template-columns:minmax(0,1fr)}
+  .job.flip .txt{order:0}
+  .do .g{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .do .g,.list li,.do dl{grid-template-columns:minmax(0,1fr)}
+  .do dl{gap:2px}.do dd{margin-bottom:12px}
+  nav{gap:10px}nav a{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Olá, eu sou <span>Igor Dutra</span></h1>
-  <p class="sub">Empreendedor e criador de produtos digitais em Natal/RN. Construo SaaS, sites, web apps, sistemas internos e automações com IA — com foco em arquitetura, qualidade de engenharia e viabilidade comercial. Fundador da Dunnacode e estudante na Uninassau Natal.</p>
-  <p class="links">
-    <a href="https://github.com/igordutradev">GitHub</a>
-    <a href="https://www.instagram.com/_igor.dutra">Instagram</a>
-  </p>
+<a class="skip" href="#projetos">Ir para os projetos</a>
 
-  <h2>O que eu construo</h2>
-  <div class="grid">
-    <div class="card"><h3>Plataformas SaaS e sistemas internos</h3><p>CRM e sistemas de gestão sob medida para empresas.</p></div>
-    <div class="card"><h3>Sites institucionais</h3><p>Landing pages e sites de alto padrão para empresas e profissionais.</p></div>
-    <div class="card"><h3>Automações com IA</h3><p>Fluxos e agentes de IA aplicados a processos reais de negócio.</p></div>
-    <div class="card"><h3>Ferramentas de engenharia</h3><p>Skills, plugins e governança para desenvolvimento assistido por IA.</p></div>
+<header class="hero">
+  <svg viewBox="0 0 1440 780" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Ilustração do Morro do Careca, em Natal, com o mar, uma jangada e coqueiros">
+    <defs>
+      <linearGradient id="mar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--sea1)"/><stop offset="1" stop-color="var(--sea2)"/></linearGradient>
+      <clipPath id="duna"><path d="M1096 250C1118 236 1150 236 1168 250C1186 330 1222 440 1290 600L980 600C1040 480 1078 360 1096 250Z"/></clipPath>
+      <g id="palma" fill="none" stroke-linecap="round">
+        <path d="M0 0C-4 -50 6 -100 24 -140" stroke="var(--sand2)" stroke-width="7"/>
+        <g fill="var(--bush2)"><path d="M24 -140C-6 -166 -40 -160 -58 -132C-34 -144 -8 -146 24 -140Z"/><path d="M24 -140C4 -178 -26 -190 -52 -180C-24 -172 -2 -160 24 -140Z"/><path d="M24 -140C30 -180 58 -198 86 -190C62 -178 42 -162 24 -140Z"/><path d="M24 -140C56 -162 90 -152 104 -122C80 -138 54 -144 24 -140Z"/><path d="M24 -140C2 -132 -16 -112 -18 -86C-4 -108 8 -124 24 -140Z"/><path d="M24 -140C48 -130 62 -110 62 -84C50 -106 38 -124 24 -140Z"/></g>
+      </g>
+    </defs>
+    <circle cx="890" cy="250" r="66" fill="var(--sun)"/>
+    <path d="M0 520C140 498 260 506 380 490C520 472 640 494 740 488C800 486 850 506 900 530L0 530Z" fill="var(--far)"/>
+    <rect y="520" width="1440" height="260" fill="url(#mar)"/>
+    <g stroke="var(--glint)" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M836 540h108M862 558h62M820 578h84M120 566h90M300 600h130M60 650h110M480 562h70M420 690h140M230 724h90M640 640h70"/></g>
+    <path d="M770 700C880 610 950 390 1030 300C1070 260 1110 236 1160 240C1230 246 1270 216 1330 190C1370 172 1410 166 1440 168L1440 700Z" fill="var(--bush)"/>
+    <path d="M1168 250C1230 252 1280 224 1340 198C1380 182 1412 176 1440 178L1440 700L1290 640C1222 470 1186 340 1168 250Z" fill="var(--bush2)"/>
+    <g fill="var(--bush2)" opacity=".55"><path d="M930 520C950 470 990 440 1020 380C1016 450 1000 500 960 560Z"/><path d="M1010 420C1030 370 1056 330 1080 296C1076 350 1060 400 1030 450Z"/></g>
+    <path d="M1096 250C1118 236 1150 236 1168 250C1186 330 1222 440 1290 600L980 600C1040 480 1078 360 1096 250Z" fill="var(--sand)"/>
+    <g clip-path="url(#duna)"><path d="M1150 230C1150 340 1176 470 1210 610L1320 610L1180 230Z" fill="var(--sand2)"/><path d="M1104 330C1090 420 1064 500 1040 580" fill="none" stroke="var(--sand2)" stroke-width="5" opacity=".6"/></g>
+    <path d="M620 780C760 690 850 610 1010 580C1160 556 1300 566 1440 548L1440 780Z" fill="var(--foam)"/>
+    <path d="M668 780C796 696 880 626 1024 596C1168 570 1304 580 1440 562L1440 780Z" fill="var(--beach)"/>
+    <path d="M980 780C1080 720 1240 690 1440 690L1440 780Z" fill="var(--sand)"/>
+    <use href="#palma" transform="translate(1190 738) scale(-.72 .72)"/><use href="#palma" transform="translate(1262 752) scale(.95)"/><use href="#palma" transform="translate(1366 772) scale(1.1)"/>
+    <g transform="translate(720 610)">
+      <path d="M8 -4C10 -70 6 -120 -4 -168C40 -130 70 -76 78 -14Z" fill="var(--accent)"/><path d="M8 -4C10 -70 6 -120 -4 -168C14 -126 26 -70 28 -7Z" fill="#a62d18"/>
+      <path d="M2 14C4 -60 2 -120 -6 -174" fill="none" stroke="var(--bush2)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-62 8L92 2C84 20 74 26 60 27L-40 28C-52 26 -58 18 -62 8Z" fill="var(--beach)"/><path d="M-54 18L82 16C76 24 70 26 60 27L-40 28C-46 27 -51 23 -54 18Z" fill="var(--sand2)"/>
+      <path d="M-70 38h176" stroke="var(--foam)" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    </g>
+  </svg>
+  <div class="in">
+    <nav aria-label="Principal"><b>Igor Dutra</b><div><a href="#projetos">Projetos</a><a href="#servicos">Serviços</a><a href="#contato">Contato</a></div></nav>
+    <div class="say">
+      <h1>Sites, sistemas e automações com IA, feitos em Natal</h1>
+      <p>Sou Igor Dutra, fundador da Dunnacode. Crio produtos digitais para empresas e profissionais, com atenção à arquitetura, à qualidade do código e ao resultado comercial.</p>
+      <div class="row"><a class="btn full" href="#projetos">Ver projetos</a></div>
+    </div>
   </div>
+</header>
 
-  <h2>Projetos em destaque</h2>
-  <div class="grid">
-    <div class="card"><h3><a href="https://github.com/igordutradev/universal-log">Universal Log</a></h3><p>Site institucional de transportes urgentes e soluções logísticas em Natal/RN.</p></div>
-    <div class="card"><h3><a href="https://github.com/igordutradev/envios-084">Envios084</a></h3><p>Envios nacionais e internacionais com cotação rápida via WhatsApp.</p></div>
-    <div class="card"><h3><a href="https://github.com/igordutradev/helano-carvalho">Helano Carvalho</a></h3><p>Site institucional de advocacia corporativa.</p></div>
-    <div class="card"><h3><a href="https://github.com/igordutradev/portfolio-ana-julia">Portfólio Ana Julia</a></h3><p>Portfólio pessoal com animações suaves.</p></div>
+<main>
+  <section class="band top" id="projetos"><div class="in">
+    <h2>Projetos no ar</h2>
+    <p>Três sites entregues pela Dunnacode que você pode abrir agora.</p>
+  </div></section>
+
+  <article class="band job" style="--b:#02152d;--c:#f5c21b;--t:#02152d"><div class="in">
+    <div class="txt">
+      <h3>Envios084</h3>
+      <p>Site de uma empresa potiguar de envios nacionais e internacionais, que trabalha com DHL, FedEx, UPS e Correios.</p>
+      <ul><li>Cotação direto no WhatsApp</li><li>Acesso rápido ao rastreamento</li><li>Serviços e transportadoras explicados com clareza</li></ul>
+      <a class="btn" href="https://envios084.com.br" target="_blank" rel="noopener">Abrir envios084.com.br</a>
+    </div>
+    <div class="shot"><img src="img/envios084.webp" width="1400" height="868" alt="Página inicial da Envios084 no computador"><img class="cel" src="img/envios084-celular.webp" width="390" height="844" alt="Página da Envios084 no celular"></div>
+  </div></article>
+
+  <article class="band job flip" style="--b:#c4121a;--c:#fff;--t:#a30d14"><div class="in">
+    <div class="txt">
+      <h3>Universal Log</h3>
+      <p>Site institucional de transportes urgentes e soluções logísticas em Natal, para empresas e pessoas físicas.</p>
+      <ul><li>Pedido de cotação sempre à mão</li><li>Agenciamento, armazenagem, coletas e entregas</li><li>Cobertura no Brasil e no exterior</li></ul>
+      <a class="btn" href="https://universallogtransportes.com.br" target="_blank" rel="noopener">Abrir o site da Universal Log</a>
+    </div>
+    <div class="shot"><img src="img/universallog.webp" width="1400" height="868" loading="lazy" alt="Página inicial da Universal Log no computador"><img class="cel" src="img/universallog-celular.webp" width="390" height="844" loading="lazy" alt="Página da Universal Log no celular"></div>
+  </div></article>
+
+  <article class="band job" style="--b:#1b0714;--c:#ff3392;--t:#1b0714"><div class="in">
+    <div class="txt">
+      <h3>Cariparty</h3>
+      <p>Página de um evento de música em Parnamirim/RN, da contagem regressiva ao registro da noite.</p>
+      <ul><li>Visual próprio, com a energia da festa</li><li>Contagem regressiva e atrações</li><li>Venda pelo WhatsApp dos vendedores</li></ul>
+      <a class="btn" href="https://www.cariparty.com.br" target="_blank" rel="noopener">Abrir cariparty.com.br</a>
+    </div>
+    <div class="shot"><img src="img/cariparty.webp" width="1400" height="868" loading="lazy" alt="Página inicial da Cariparty no computador"><img class="cel" src="img/cariparty-celular.webp" width="390" height="844" loading="lazy" alt="Página da Cariparty no celular"></div>
+  </div></article>
+
+  <section class="band"><div class="in">
+    <h2>Outros trabalhos</h2>
+    <ul class="list">
+      <li><h3>Sistema Dunnacode</h3><p>Sistema interno com CRM, qualificação, reuniões, projetos e auditoria.</p></li>
+      <li><h3>Project Titan</h3><p>Aplicativo de Windows para análise e otimização de desempenho em jogos, em Rust.</p></li>
+      <li><h3>Dutra Skills</h3><p>Biblioteca de plugins e skills de engenharia para agentes de IA.</p></li>
+      <li><h3>Portfólio Ana Julia</h3><p>Portfólio pessoal com animações, em React e Framer Motion.</p></li>
+    </ul>
+  </div></section>
+
+  <section class="band do" id="servicos"><div class="in">
+    <h2>O que eu faço</h2>
+    <div class="g">
+      <div><h3>Sites e landing pages</h3><p>Páginas institucionais e de venda para empresas e profissionais.</p></div>
+      <div><h3>Sistemas e SaaS</h3><p>CRM, gestão e plataformas feitas sob medida para a operação.</p></div>
+      <div><h3>Automações com IA</h3><p>Fluxos e agentes aplicados a processos reais do negócio.</p></div>
+      <div><h3>Ferramentas de engenharia</h3><p>Skills, plugins e governança para desenvolver com apoio de IA.</p></div>
+    </div>
+    <h3>Com o que trabalho</h3>
+    <dl><dt>Interface</dt><dd>TypeScript, React, Next.js, TanStack, Tailwind CSS</dd><dt>Dados</dt><dd>PostgreSQL, Supabase</dd><dt>Também</dt><dd>Rust, Python</dd></dl>
+  </div></section>
+
+  <section class="band end" id="contato"><div class="in">
+    <h2>Tem um projeto em mente?</h2>
+    <p>Me chame no Instagram e conte o que você precisa.</p>
+    <div class="row"><a class="btn full" href="https://www.instagram.com/_igor.dutra" target="_blank" rel="noopener">Falar no Instagram</a><a class="btn line" href="https://dunnacode.com.br" target="_blank" rel="noopener">Conhecer a Dunnacode</a><a class="btn line" href="https://github.com/igordutradev" target="_blank" rel="noopener">Ver o GitHub</a></div>
   </div>
+  <svg viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 96C240 40 420 60 640 92C900 130 1140 20 1440 56L1440 140L0 140Z" fill="var(--foam)"/><path d="M0 110C240 54 420 74 640 106C900 142 1140 34 1440 70L1440 141L0 141Z" fill="var(--beach)"/></svg></section>
+</main>
 
-  <h2>Stack</h2>
-  <div class="tags">
-    <span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Next.js</span>
-    <span class="tag">TanStack</span><span class="tag">Tailwind CSS</span><span class="tag">Supabase</span>
-    <span class="tag">PostgreSQL</span><span class="tag">Rust</span><span class="tag">Python</span>
-  </div>
-
-  <footer>📍 Natal, RN — Brasil · Dunnacode</footer>
-</div>
+<footer><div class="in"><span>Igor Dutra, Natal/RN</span><span>Estudante na Uninassau Natal</span></div></footer>
 </body>
 </html>
