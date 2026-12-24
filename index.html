@@ -117,7 +117,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24p
 :root[data-tema=escuro]{color-scheme:dark}
 html{scroll-padding-top:76px}
 .calmo *,.calmo *::before,.calmo *::after{animation:none!important;transition:none!important}
-.fora *{animation-play-state:paused!important}
+.fora *,.coberto *{animation-play-state:paused!important}
 
 /* topo fixo, com a jangada marcando o avanço da leitura */
 .topo{position:fixed;inset:0 0 auto;z-index:20;padding:0 max(5vw,20px);transition:background-color .35s,color .35s}
@@ -227,6 +227,12 @@ html{scroll-padding-top:76px}
 @keyframes decolar{from{transform:translate(-260px,640px) rotate(-14deg)}to{transform:translate(1700px,150px) rotate(-14deg)}}
 .feixe{transform-origin:var(--ox) 0;animation:feixe var(--d) ease-in-out infinite alternate}
 @keyframes feixe{from{transform:rotate(-17deg)}to{transform:rotate(17deg)}}
+.ouro,.ouro p{color:#111315}
+.ouro li::before{background:#11131559}
+.duna{animation:duna 48s linear infinite}
+@keyframes duna{to{transform:translateX(-1440px)}}
+.areia{fill:none;stroke:#fff3d6;stroke-width:3;stroke-linecap:round;stroke-dasharray:30 90 14 166;opacity:.5;animation:areia 4.2s linear infinite}
+@keyframes areia{to{stroke-dashoffset:-300}}
 
 /* lista, serviços e tecnologias */
 .list li{position:relative;isolation:isolate}
@@ -333,7 +339,7 @@ html:not(.js) .ctrl{display:none}
 <main>
   <section class="band top" id="projetos"><div class="in">
     <h2 data-a="titulo">Projetos no ar</h2>
-    <p data-a>Três sites entregues pela Dunnacode que você pode abrir agora.</p>
+    <p data-a>Três sites entregues pela Dunnacode e o da própria empresa. Você pode abrir todos agora.</p>
   </div></section>
 
   <div class="pilha" data-s="projetos">
@@ -365,6 +371,16 @@ html:not(.js) .ctrl{display:none}
       <div data-a style="--i:6"><a class="btn" href="https://www.cariparty.com.br" target="_blank" rel="noopener">Abrir cariparty.com.br</a></div>
     </div>
     <div class="shot" data-a="tela" style="--t2:34s"><div class="palco"><div class="tela"><img src="img/cariparty-inteiro.webp" width="1000" height="6071" loading="lazy" alt="Página inicial da Cariparty no computador"></div><img class="cel" src="img/cariparty-celular.webp" width="390" height="844" loading="lazy" alt="Página da Cariparty no celular"></div></div>
+  </div></article>
+
+  <article class="band job flip ouro" style="--b:#d0a76d;--c:#111315;--t:#fff"><svg class="fundo" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="duna" style="animation-duration:70s"><path fill="#c99e63" d="M-420 910C-250 735 -90 673 0 665C172 665 301 575 430 540C538 673 327 777 456 910Z"/><path fill="#c19558" d="M430 540C509 608 628 675 790 675V910H456C327 777 538 673 430 540Z"/><path fill="#c99e63" d="M370 910C540 745 700 683 790 675C934 675 1042 599 1150 570C1237 692 1064 788 1172 910Z"/><path fill="#c19558" d="M1150 570C1214 618 1310 665 1440 665V910H1172C1064 788 1237 692 1150 570Z"/><path fill="#c99e63" d="M1020 910C1190 735 1350 673 1440 665C1612 665 1741 575 1870 540C1978 673 1767 777 1896 910Z"/><path fill="#c19558" d="M1870 540C1949 608 2068 675 2230 675V910H1896C1767 777 1978 673 1870 540Z"/><path fill="#c99e63" d="M1810 910C1980 745 2140 683 2230 675C2374 675 2482 599 2590 570C2677 692 2504 788 2612 910Z"/><path fill="#c19558" d="M2590 570C2654 618 2750 665 2880 665V910H2612C2504 788 2677 692 2590 570Z"/><path fill="#c99e63" d="M2460 910C2630 735 2790 673 2880 665C3052 665 3181 575 3310 540C3418 673 3207 777 3336 910Z"/><path fill="#c19558" d="M3310 540C3389 608 3508 675 3670 675V910H3336C3207 777 3418 673 3310 540Z"/></g><path class="areia" style="animation-duration:3.8s" d="M-40 668C220 610 420 650 720 660S1180 610 1500 655"/><g class="duna" style="animation-duration:48s"><path fill="#be9257" d="M-420 910C-250 840 -90 778 0 770C120 770 210 694 300 665C408 753 228 822 318 910Z"/><path fill="#b3874d" d="M300 665C379 720 498 775 660 775V910H318C228 822 408 753 300 665Z"/><path fill="#be9257" d="M240 910C410 845 570 783 660 775C808 775 919 678 1030 640C1153 737 941 813 1052 910Z"/><path fill="#b3874d" d="M1030 640C1120 705 1256 770 1440 770V910H1052C941 813 1153 737 1030 640Z"/><path fill="#be9257" d="M1020 910C1190 840 1350 778 1440 770C1560 770 1650 694 1740 665C1848 753 1668 822 1758 910Z"/><path fill="#b3874d" d="M1740 665C1819 720 1938 775 2100 775V910H1758C1668 822 1848 753 1740 665Z"/><path fill="#be9257" d="M1680 910C1850 845 2010 783 2100 775C2248 775 2359 678 2470 640C2593 737 2381 813 2492 910Z"/><path fill="#b3874d" d="M2470 640C2560 705 2696 770 2880 770V910H2492C2381 813 2593 737 2470 640Z"/><path fill="#be9257" d="M2460 910C2630 840 2790 778 2880 770C3000 770 3090 694 3180 665C3288 753 3108 822 3198 910Z"/><path fill="#b3874d" d="M3180 665C3259 720 3378 775 3540 775V910H3198C3108 822 3288 753 3180 665Z"/></g><path class="areia" style="animation-duration:3s" d="M-40 730C240 670 520 750 820 690S1240 670 1500 720"/><g class="duna" style="animation-duration:32s"><path fill="#b48849" d="M-420 910C-250 932 -90 870 0 862C264 862 462 783 660 752C894 809 502 853 700 910Z"/><path fill="#a67a3e" d="M660 752C832 807 1089 862 1440 862V910H700C502 853 894 809 660 752Z"/><path fill="#b48849" d="M1020 910C1190 932 1350 870 1440 862C1704 862 1902 783 2100 752C2334 809 1942 853 2140 910Z"/><path fill="#a67a3e" d="M2100 752C2272 807 2529 862 2880 862V910H2140C1942 853 2334 809 2100 752Z"/><path fill="#b48849" d="M2460 910C2630 932 2790 870 2880 862C3144 862 3342 783 3540 752C3774 809 3382 853 3580 910Z"/><path fill="#a67a3e" d="M3540 752C3712 807 3969 862 4320 862V910H3580C3382 853 3774 809 3540 752Z"/></g><path class="areia" style="animation-duration:2.5s" d="M-40 820C300 760 560 830 860 780S1260 770 1500 815"/></svg><div class="in">
+    <div class="txt">
+      <h3 data-a="titulo">Dunnacode</h3>
+      <p data-a style="--i:2">Site da minha empresa, que cria landing pages, sites, sistemas e identidades visuais.</p>
+      <ul><li data-a="esq" style="--i:3">Temas claro e escuro</li><li data-a="esq" style="--i:4">Cada serviço explicado em detalhe</li><li data-a="esq" style="--i:5">Conversa direto no WhatsApp</li></ul>
+      <div data-a style="--i:6"><a class="btn" href="https://dunnacode.com.br" target="_blank" rel="noopener">Abrir dunnacode.com.br</a></div>
+    </div>
+    <div class="shot" data-a="tela" style="--t2:34s"><div class="palco"><div class="tela"><img src="img/dunnacode-inteiro.webp" width="1000" height="5987" loading="lazy" alt="Página inicial da Dunnacode no computador"></div><img class="cel" src="img/dunnacode-celular.webp" width="390" height="844" loading="lazy" alt="Página da Dunnacode no celular"></div></div>
   </div></article>
   </div>
 
@@ -433,13 +449,13 @@ const secao=new IntersectionObserver(es=>{for(const e of es){const a=links.find(
 $('[data-s]').forEach(e=>secao.observe(e));
 
 // profundidade da cena, avanço da leitura e cartões que recuam
-const topo=$('.topo')[0],hero=$('.hero')[0],fala=$('.say')[0],cams=$('.cam'),jobs=$('.pilha .job'),larga=matchMedia('(min-width:901px) and (min-height:720px)');
+const topo=$('.topo')[0],rota=$('.rota')[0],hero=$('.hero')[0],fala=$('.say')[0],cams=$('.cam'),jobs=$('.pilha .job'),larga=matchMedia('(min-width:901px) and (min-height:720px)');
 let mx=0,tx=0,pedido=0;
 function quadro(){
   pedido=0;
   const y=scrollY,h=innerHeight,total=raiz.scrollHeight-h;
   topo.classList.toggle('cheio',y>hero.offsetHeight-90);
-  raiz.style.setProperty('--lido',total>0?Math.min(1,y/total).toFixed(4):0);
+  rota.style.setProperty('--lido',total>0?Math.min(1,y/total).toFixed(4):0);
   if(calmo()){cams.forEach(c=>c.style.transform='');fala.style.cssText='';jobs.forEach(j=>j.querySelector('.in').style.cssText='');return}
   mx+=(tx-mx)*.09;
   if(y<hero.offsetHeight){
@@ -447,8 +463,8 @@ function quadro(){
     if(innerWidth>900){fala.style.transform=`translateY(${(y*.28).toFixed(1)}px)`;fala.style.opacity=Math.max(0,1-y/(hero.offsetHeight*.62)).toFixed(3)}else fala.style.cssText='';
     if(Math.abs(tx-mx)>.004)pede();
   }
-  jobs.forEach((j,i)=>{const d=j.querySelector('.in'),n=jobs[i+1];if(!n||!larga.matches){d.style.cssText='';return}
-    const c=Math.min(1,Math.max(0,1-n.getBoundingClientRect().top/h));d.style.transform=c?`scale(${(1-c*.1).toFixed(4)}) translateY(${(-c*50).toFixed(1)}px)`:'';d.style.opacity=(1-c*.75).toFixed(3)});
+  jobs.forEach((j,i)=>{const d=j.querySelector('.in'),n=jobs[i+1];if(!n||!larga.matches){d.style.cssText='';j.classList.remove('coberto');return}
+    const c=Math.min(1,Math.max(0,1-n.getBoundingClientRect().top/h));d.style.transform=c?`scale(${(1-c*.1).toFixed(4)}) translateY(${(-c*50).toFixed(1)}px)`:'';d.style.opacity=(1-c*.75).toFixed(3);j.classList.toggle('coberto',c>.98)});
 }
 function pede(){if(!pedido)pedido=requestAnimationFrame(quadro)}
 addEventListener('scroll',pede,{passive:true});addEventListener('resize',pede);
