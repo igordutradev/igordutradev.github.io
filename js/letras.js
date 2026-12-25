@@ -21,7 +21,8 @@ Letras.prototype = {
       var meio = a + (b - a) * (o.op.meio || .42) + f, s = w / meio, h = Math.min(CAP * s, max); s = h / CAP;
       // linha muito curta para a largura: estica só o que faltar
       var pode = (b + f) * s, kx = Math.max(1, w / (a + (b - a) * .9 + f) / s); if (pode > w) kx = Math.min(kx, 1.0);
-      var r = { y: y, h: h, s: s, kx: Math.max(1, kx), f: f }; y += h + vao; return r;
+      var tem = function (cs) { return L.some(function (l) { return cs.indexOf(l.ch) >= 0; }); }, ac = tem('ÁÀÂÃÉÊÍÓÔÕÚÜÑ') ? h * .29 : 0, ce = tem('Ç') ? h * .31 : 0;
+      y += ac; var r = { y: y, h: h, s: s, kx: Math.max(1, kx), f: f, ac: ac, ce: ce }; y += h + ce + vao; return r;
     });
     o.h = Math.ceil(y - vao); o.pad = Math.ceil(o.m[0].h * .04) + 2;
     o.c.width = Math.round(w * dpr); o.c.height = Math.round((o.h + o.pad * 2) * dpr);
@@ -59,11 +60,11 @@ Letras.prototype = {
       var m = o.m[i], soma = 0; L.forEach(function (l) { soma += larg(l, l.u); });
       var kx = o.w / ((soma + m.f) * m.s), px = 0, lado = (i % 2 ? 1 : -1) * o.sai * o.w * .55; // fecha exato na borda
       if (kx > 1.6) kx = m.kx;
-      x.save(); x.beginPath(); x.rect(0, (o.pad + m.y - m.h * .03) * D, o.w * D, m.h * 1.06 * D); x.clip(); x.beginPath();
+      x.save(); x.beginPath(); x.rect(0, (o.pad + m.y - m.ac - m.h * .03) * D, o.w * D, (m.h * 1.06 + m.ac + m.ce) * D); x.clip(); x.beginPath();
       L.forEach(function (l) {
         var k = Math.max(0, Math.min(1, (o.entra * (1 + tot * .055) - n * .055))); n++; k = 1 - Math.pow(1 - k, 4);
         if (!l.esp) {
-          var g = l.g, u = l.u, sx = m.s * kx * D, sy = m.s * D, x0 = (px * m.s * kx + lado) * D - (g[0] + (g[2] - g[0]) * u) * sx, y0 = (o.pad + m.y + m.h + (1 - k) * m.h * 1.1) * D, C = g[4];
+          var g = l.g, u = l.u, sx = m.s * kx * D, sy = m.s * D, x0 = (px * m.s * kx + lado) * D - (g[0] + (g[2] - g[0]) * u) * sx, y0 = (o.pad + m.y + m.h + (1 - k) * (m.h * 1.1 + m.ac + m.ce)) * D, C = g[4];
           for (var q = 0; q < C.length; q++) {
             var c = C[q];
             if (c[0] === 2) x.quadraticCurveTo(x0 + (c[1] + (c[2] - c[1]) * u) * sx, y0 - (c[3] + (c[4] - c[3]) * u) * sy, x0 + (c[5] + (c[6] - c[5]) * u) * sx, y0 - (c[7] + (c[8] - c[7]) * u) * sy);

@@ -101,8 +101,8 @@ function monta(p) {
   caso.style.cssText = '--c:' + p.cor + ';--x:' + p.tinta + ';--b:' + p.bt + ';--bt:' + p.btt + ';--n:' + n.cor + ';--nx:' + n.tinta;
   caso.innerHTML = '<div class="c-topo"><h1 class="letras" tabindex="-1"><span class="leitor">' + p.nome + '</span><canvas aria-hidden="true"></canvas></h1></div>' +
     '<div class="c-txt"><p data-t>' + p.texto + '</p><ul>' + p.itens.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul><a class="bt ir" href="' + p.url + '" target="_blank" rel="noopener"><span>' + p.rot + '</span></a></div>' +
-    '<div class="longa"><img data-p="longa" src="fotos/' + p.id + '-tudo.webp" width="1000" height="' + p.alt + '" alt="Página inteira da ' + p.nome + ', que rola junto com a tela"></div>' +
-    '<div class="duo"><img data-p="220" src="fotos/' + p.id + '-cel.webp" width="560" height="1127" alt="' + p.nome + ' no celular"></div>' +
+    (p.fotos === false ? '' : '<div class="longa"><img data-p="longa" src="' + (p.dir || 'fotos/') + p.id + '-tudo.webp' + (p.v || '') + '" width="1000" height="' + p.alt + '" alt="Página inteira da ' + p.nome + ', que rola junto com a tela"></div>' +
+    '<div class="duo"><img data-p="220" src="' + (p.dir || 'fotos/') + p.id + '-cel.webp' + (p.v || '') + '" width="560" height="1127" alt="' + p.nome + ' no celular"></div>') +
     '<a class="prox" href="#' + n.id + '"><small>Próximo projeto</small><span class="letras" role="img" aria-label="' + n.nome + '" style="display:block"><canvas></canvas></span></a>' +
     '<a class="bt volta" href="#projetos"><span>Voltar</span></a>';
   parte(caso.querySelector('[data-t]'));
@@ -115,7 +115,7 @@ function ligaCaso(p) {
 function mostra(p, alvo) { // troca o conteúdo, por baixo da cortina
   if (p) { if (!aberto) guardaY = y(); monta(p); pagina.hidden = true; caso.hidden = false; window.scrollTo(0, 0); ligaCaso(p); caso.querySelector('h1').focus({ preventScroll: true }); }
   else { solta(); caso.hidden = true; caso.innerHTML = ''; pagina.hidden = false; }
-  var era = aberto; aberto = p; document.title = p ? p.nome + ', Igor Dutra' : 'Igor Dutra | Sites, sistemas e automações com IA';
+  var era = aberto; aberto = p; document.title = p ? (p.cru || p.nome) + ', Igor Dutra' : 'Igor Dutra | Sites, sistemas e automações com IA';
   topo.style.setProperty('background', p ? p.cor : ''); topo.style.color = p ? p.tinta : ''; topo.classList.remove('some'); ult = 0;
   mede(); if (!p) { var o = era && $('.obra[href="#' + era.id + '"]')[0]; if (alvo && alvo !== 'projetos') { var a = id(alvo); if (a) window.scrollTo(0, a.getBoundingClientRect().top + y()); } else { window.scrollTo(0, guardaY); if (o) o.focus({ preventScroll: true }); } }
   ult = y(); rolou = true; observa(); cabeca(); acorda();
@@ -123,7 +123,7 @@ function mostra(p, alvo) { // troca o conteúdo, por baixo da cortina
 function troca(p, alvo) {
   if (ocupado) return; if (calmo) { mostra(p, alvo); return; }
   ocupado = true; var cor = p ? p.cor : getComputedStyle(R).getPropertyValue('--o');
-  cort.firstElementChild.style.background = cor; cort.lastElementChild.textContent = p ? p.nome : ''; cort.lastElementChild.style.color = p ? p.tinta : '';
+  cort.firstElementChild.style.background = cor; cort.lastElementChild.textContent = p ? p.cru || p.nome : ''; cort.lastElementChild.style.color = p ? p.tinta : '';
   cort.className = ''; void cort.offsetWidth; cort.className = 'fecha';
   setTimeout(function () {
     mostra(p, alvo);
@@ -158,6 +158,38 @@ var bM = $('.mov');
 function rotM() { bM.forEach(function (b) { b.textContent = calmo ? 'Ligar animações' : 'Pausar animações'; }); bM[0].hidden = !(pedeCalma && calmo); }
 bM.forEach(function (b) { b.addEventListener('click', function () { calmo = !calmo; guarda('animar', calmo ? 'nao' : 'sim'); R.classList.toggle('calmo', calmo); rotM(); if (!calmo && y() < H) nome.l.entra = 0; blocos.forEach(function (x) { x.sujo = true; }); observa(); rolou = true; acorda(); }); });
 rotM();
+
+// ---------- lista única de projetos ----------
+// A mesma lista monta esta página e o perfil do GitHub. O que está no index.html é a cópia de segurança:
+// se a lista não chegar ou vier com defeito, a página fica como está.
+var LISTA = 'https://raw.githubusercontent.com/igordutradev/igordutradev/main/projetos/', daqui = {};
+$('.obra').forEach(function (a) { daqui[a.getAttribute('href').slice(1)] = 1; });
+function limpo(t, max) { return typeof t === 'string' ? t.slice(0, max || 900).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }) : ''; }
+function confere(p) {
+  var cor = /^#[0-9a-f]{6}$/i;
+  if (!p || !/^[a-z0-9-]{1,48}$/.test(p.id) || !p.nome || !/^https?:\/\/[^\s"'<>]+$/.test(p.url) || ![p.cor, p.tinta, p.bt, p.btt].every(function (c) { return cor.test(c); })) return null;
+  var L = (p.linhas || []).filter(function (l) { return typeof l === 'string' && l && l.split('').every(function (c) { return c === ' ' || GLIFOS[c]; }); });
+  if (!L.length) return null;
+  return { id: p.id, nome: limpo(p.nome, 80), cru: String(p.nome).slice(0, 80), linhas: L, cor: p.cor, tinta: p.tinta, bt: p.bt, btt: p.btt, alt: p.alt > 0 ? Math.round(p.alt) : 1600, legenda: limpo(p.legenda, 160), texto: limpo(p.texto), itens: (p.itens || []).slice(0, 6).map(function (i) { return limpo(i, 200); }), url: limpo(p.url, 400), rot: limpo(p.rot, 80) || 'Abrir o site', fotos: p.fotos !== false, v: typeof p.versao === 'string' && /^[a-z0-9]{1,16}$/.test(p.versao) ? '?v=' + p.versao : '', dir: daqui[p.id] && !p.versao ? 'fotos/' : LISTA + 'img/' };
+}
+function cartao(p) {
+  var a = document.createElement('a'), f = p.dir + p.id; a.className = 'obra'; a.href = '#' + p.id; a.style.setProperty('--c', p.cor); a.style.setProperty('--x', p.tinta);
+  a.innerHTML = '<div class="quadro' + (p.fotos ? '' : ' so') + '"><i></i><b aria-hidden="true">' + p.nome + '</b><div class="tela"><img src="' + f + '.webp' + p.v + '" width="1400" height="868" alt="Site ' + p.nome + ' no computador"></div><div class="cel"><img src="' + f + '-cel.webp' + p.v + '" width="560" height="1127" alt="Site ' + p.nome + ' no celular"></div></div><h3>' + p.nome + '</h3>' + (p.legenda ? '<p>' + p.legenda + '</p>' : '');
+  $('img', a).forEach(function (i) { if (!p.fotos) i.parentNode.parentNode.removeChild(i.parentNode); else i.addEventListener('error', function () { p.fotos = false; a.firstElementChild.className = 'quadro so'; }); });
+  return a;
+}
+function aplica(d) {
+  var novos = (d && d.projetos || []).map(confere); if (!novos.length || novos.some(function (p) { return !p; })) return;
+  var g = $('.grade')[0], ul = $('.outros ul')[0], outros = (d.outros || []).filter(function (o) { return o && o.nome; });
+  novos.forEach(function (p) { var e = $('.obra', g).filter(function (a) { return a.getAttribute('href') === '#' + p.id; })[0]; if (e && p.v) { g.removeChild(e); e = null; } g.appendChild(e || cartao(p)); });
+  $('.obra', g).forEach(function (a) { if (!novos.some(function (p) { return '#' + p.id === a.getAttribute('href'); })) g.removeChild(a); });
+  var li = outros.map(function (o) { return '<li><h3>' + limpo(o.nome, 80) + '</h3><p>' + limpo(o.texto, 300) + '</p></li>'; }).join('');
+  if ($('li', ul).map(function (l) { return l.textContent; }).join('|') !== outros.map(function (o) { return o.nome + (o.texto || ''); }).join('|')) ul.innerHTML = li;
+  ul.parentNode.hidden = !outros.length;
+  if (aberto) aberto = novos.filter(function (p) { return p.id === aberto.id; })[0] || aberto;
+  window.PROJETOS = novos; mede(); observa(); rolou = true; acorda(); rota();
+}
+if (window.fetch) fetch(LISTA + 'lista.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(aplica).catch(function () {});
 
 // ---------- começo ----------
 var secs = $('#topo nav a');
